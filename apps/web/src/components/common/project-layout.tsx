@@ -111,7 +111,7 @@ export default function ProjectLayout({
                   <SidebarTrigger className="-ml-1 h-7 w-7 cursor-pointer text-foreground/85 hover:text-foreground" />
                 </TooltipTrigger>
                 <TooltipContent>
-                  <p className="flex items-center gap-2 text-[10px]">
+                  <p className="flex items-center gap-2 text-3xs">
                     Toggle sidebar
                     <KbdSequence
                       keys={[
@@ -167,18 +167,6 @@ export default function ProjectLayout({
                   Overview
                 </Button>
                 <Button
-                  variant={resolvedView === "backlog" ? "secondary" : "ghost"}
-                  size="xs"
-                  onClick={handleNavigateToBacklog}
-                  className={cn(
-                    "h-6 gap-1.5 rounded-md px-2 text-xs",
-                    resolvedView !== "backlog" && "text-muted-foreground",
-                  )}
-                >
-                  <SquircleDashed className="size-3.5" />
-                  Backlog
-                </Button>
-                <Button
                   variant={resolvedView === "board" ? "secondary" : "ghost"}
                   size="xs"
                   onClick={handleNavigateToBoard}
@@ -201,6 +189,18 @@ export default function ProjectLayout({
                 >
                   <CalendarDays className="size-3.5" />
                   Gantt
+                </Button>
+                <Button
+                  variant={resolvedView === "backlog" ? "secondary" : "ghost"}
+                  size="xs"
+                  onClick={handleNavigateToBacklog}
+                  className={cn(
+                    "h-6 gap-1.5 rounded-md px-2 text-xs",
+                    resolvedView !== "backlog" && "text-muted-foreground",
+                  )}
+                >
+                  <SquircleDashed className="size-3.5" />
+                  Backlog
                 </Button>
               </div>
             )}

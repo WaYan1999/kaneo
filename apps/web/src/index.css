@@ -66,6 +66,14 @@ input:-webkit-autofill:active {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --animate-skeleton: skeleton 2s -1s infinite linear;
+
+  /* Two steps below Tailwind's `text-xs` for metadata, badges and table
+     captions. Named rather than inlined so the sub-12px sizes stay part of the
+     scale — arbitrary values there are invisible to any future type change. */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-3xs: 0.625rem;
+  --text-3xs--line-height: 0.875rem;
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
   --font-mono: var(--font-mono);

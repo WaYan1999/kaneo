@@ -282,7 +282,7 @@ function EnvironmentField({
 
   return (
     <div className="min-w-0 space-y-0.5">
-      <dt className="text-[11px] uppercase tracking-wide text-muted-foreground">
+      <dt className="text-2xs uppercase tracking-wide text-muted-foreground">
         {label}
       </dt>
       <dd className="truncate text-xs text-foreground">

@@ -252,7 +252,7 @@ function EnvironmentTable({ rows }: { rows: ProjectEnvironmentRow[] }) {
             <TableCell className="max-w-40 pl-6 align-top">
               <span className="block truncate font-medium">{row.name}</span>
               {row.note ? (
-                <p className="mt-1 whitespace-pre-wrap text-[11px] leading-relaxed text-muted-foreground">
+                <p className="mt-1 whitespace-pre-wrap text-2xs leading-relaxed text-muted-foreground">
                   {row.note}
                 </p>
               ) : null}

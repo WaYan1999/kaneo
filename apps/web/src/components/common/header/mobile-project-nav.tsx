@@ -57,7 +57,7 @@ export default function MobileProjectNav({
       <PopoverContent align="start" className="w-72 p-2">
         <div className="space-y-3">
           <div className="space-y-1">
-            <p className="px-1 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+            <p className="px-1 text-2xs font-medium tracking-wide text-muted-foreground uppercase">
               View
             </p>
             <div className="grid grid-cols-2 gap-1">
@@ -73,18 +73,6 @@ export default function MobileProjectNav({
               >
                 <Info className="size-3.5" />
                 Overview
-              </button>
-              <button
-                type="button"
-                onClick={onSelectBacklog}
-                className={cn(
-                  "flex w-full items-center justify-center gap-1 whitespace-nowrap rounded-md border px-2 py-1.5 text-xs font-medium transition-colors",
-                  activeView === "backlog"
-                    ? "border-border bg-secondary text-foreground"
-                    : "border-transparent text-muted-foreground hover:bg-accent",
-                )}
-              >
-                Backlog
               </button>
               <button
                 type="button"
@@ -112,11 +100,23 @@ export default function MobileProjectNav({
                 <CalendarDays className="size-3.5" />
                 Gantt
               </button>
+              <button
+                type="button"
+                onClick={onSelectBacklog}
+                className={cn(
+                  "flex w-full items-center justify-center gap-1 whitespace-nowrap rounded-md border px-2 py-1.5 text-xs font-medium transition-colors",
+                  activeView === "backlog"
+                    ? "border-border bg-secondary text-foreground"
+                    : "border-transparent text-muted-foreground hover:bg-accent",
+                )}
+              >
+                Backlog
+              </button>
             </div>
           </div>
 
           <div className="space-y-1">
-            <p className="px-1 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
+            <p className="px-1 text-2xs font-medium tracking-wide text-muted-foreground uppercase">
               Projects
             </p>
             <div className="max-h-56 space-y-0.5 overflow-y-auto">
