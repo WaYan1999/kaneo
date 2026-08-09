@@ -3079,6 +3079,414 @@
 						"importExportTasksDescription"
 					]
 				},
+				"projectInfo": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"pageTitle": {
+							"type": "string"
+						},
+						"title": {
+							"type": "string"
+						},
+						"subtitle": {
+							"type": "string"
+						},
+						"loading": {
+							"type": "string"
+						},
+						"notSet": {
+							"type": "string"
+						},
+						"repositoryTitle": {
+							"type": "string"
+						},
+						"repositorySubtitle": {
+							"type": "string"
+						},
+						"environmentsTitle": {
+							"type": "string"
+						},
+						"environmentsSubtitle": {
+							"type": "string"
+						},
+						"environmentsEmpty": {
+							"type": "string"
+						},
+						"actions": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"addEnvironment": {
+									"type": "string"
+								},
+								"copy": {
+									"type": "string"
+								},
+								"save": {
+									"type": "string"
+								},
+								"edit": {
+									"type": "string"
+								},
+								"preview": {
+									"type": "string"
+								},
+								"importMarkdown": {
+									"type": "string"
+								},
+								"insertTemplate": {
+									"type": "string"
+								},
+								"copyMarkdown": {
+									"type": "string"
+								},
+								"downloadMarkdown": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"addEnvironment",
+								"copy",
+								"save",
+								"edit",
+								"preview",
+								"importMarkdown",
+								"insertTemplate",
+								"copyMarkdown",
+								"downloadMarkdown"
+							]
+						},
+						"fields": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"repositoryUrl": {
+									"type": "string"
+								},
+								"repositorySshUrl": {
+									"type": "string"
+								},
+								"repositoryRemoteName": {
+									"type": "string"
+								},
+								"repositoryBranch": {
+									"type": "string"
+								},
+								"environmentName": {
+									"type": "string"
+								},
+								"environmentType": {
+									"type": "string"
+								},
+								"environmentUrl": {
+									"type": "string"
+								},
+								"environmentUsername": {
+									"type": "string"
+								},
+								"environmentPassword": {
+									"type": "string"
+								},
+								"environmentNote": {
+									"type": "string"
+								},
+								"repositoryType": {
+									"type": "string"
+								},
+								"repositoryTrunkPath": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"repositoryUrl",
+								"repositorySshUrl",
+								"repositoryRemoteName",
+								"repositoryBranch",
+								"environmentName",
+								"environmentType",
+								"environmentUrl",
+								"environmentUsername",
+								"environmentPassword",
+								"environmentNote",
+								"repositoryType",
+								"repositoryTrunkPath"
+							]
+						},
+						"hints": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"repositoryUrl": {
+									"type": "string"
+								},
+								"repositoryUrlSvn": {
+									"type": "string"
+								}
+							},
+							"required": ["repositoryUrl", "repositoryUrlSvn"]
+						},
+						"placeholders": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"environmentName": {
+									"type": "string"
+								},
+								"environmentUsername": {
+									"type": "string"
+								},
+								"environmentPassword": {
+									"type": "string"
+								},
+								"environmentNote": {
+									"type": "string"
+								},
+								"serverInfo": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"environmentName",
+								"environmentUsername",
+								"environmentPassword",
+								"environmentNote",
+								"serverInfo"
+							]
+						},
+						"environmentTypes": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"development": {
+									"type": "string"
+								},
+								"test": {
+									"type": "string"
+								},
+								"staging": {
+									"type": "string"
+								},
+								"production": {
+									"type": "string"
+								},
+								"other": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"development",
+								"test",
+								"staging",
+								"production",
+								"other"
+							]
+						},
+						"repositoryTypes": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"git": {
+									"type": "string"
+								},
+								"svn": {
+									"type": "string"
+								}
+							},
+							"required": ["git", "svn"]
+						},
+						"environmentDialog": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"createTitle": {
+									"type": "string"
+								},
+								"editTitle": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								}
+							},
+							"required": ["createTitle", "editTitle", "description"]
+						},
+						"deleteEnvironment": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"description": {
+									"type": "string"
+								}
+							},
+							"required": ["title", "description"]
+						},
+						"validation": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"environmentNameRequired": {
+									"type": "string"
+								},
+								"urlInvalid": {
+									"type": "string"
+								},
+								"repositoryUrlInvalid": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"environmentNameRequired",
+								"urlInvalid",
+								"repositoryUrlInvalid"
+							]
+						},
+						"toast": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"repositorySaved": {
+									"type": "string"
+								},
+								"repositorySaveError": {
+									"type": "string"
+								},
+								"environmentSaved": {
+									"type": "string"
+								},
+								"environmentSaveError": {
+									"type": "string"
+								},
+								"environmentDeleted": {
+									"type": "string"
+								},
+								"environmentDeleteError": {
+									"type": "string"
+								},
+								"serverInfoSaved": {
+									"type": "string"
+								},
+								"serverInfoSaveError": {
+									"type": "string"
+								},
+								"serverInfoImported": {
+									"type": "string"
+								},
+								"serverInfoImportError": {
+									"type": "string"
+								},
+								"copyFailed": {
+									"type": "string"
+								},
+								"valueCopied": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"repositorySaved",
+								"repositorySaveError",
+								"environmentSaved",
+								"environmentSaveError",
+								"environmentDeleted",
+								"environmentDeleteError",
+								"serverInfoSaved",
+								"serverInfoSaveError",
+								"serverInfoImported",
+								"serverInfoImportError",
+								"copyFailed",
+								"valueCopied"
+							]
+						},
+						"overview": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"pageTitle": {
+									"type": "string"
+								},
+								"descriptionTitle": {
+									"type": "string"
+								},
+								"descriptionEmpty": {
+									"type": "string"
+								},
+								"environmentsEmpty": {
+									"type": "string"
+								},
+								"serverInfoEmpty": {
+									"type": "string"
+								},
+								"environmentsEmptyHint": {
+									"type": "string"
+								},
+								"serverInfoEmptyHint": {
+									"type": "string"
+								},
+								"serverInfoCopyHint": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"pageTitle",
+								"descriptionTitle",
+								"descriptionEmpty",
+								"environmentsEmpty",
+								"serverInfoEmpty",
+								"environmentsEmptyHint",
+								"serverInfoEmptyHint",
+								"serverInfoCopyHint"
+							]
+						},
+						"serverInfoTitle": {
+							"type": "string"
+						},
+						"serverInfoSubtitle": {
+							"type": "string"
+						},
+						"serverInfoSlots": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"test": {
+									"type": "string"
+								},
+								"production": {
+									"type": "string"
+								}
+							},
+							"required": ["test", "production"]
+						}
+					},
+					"required": [
+						"pageTitle",
+						"title",
+						"subtitle",
+						"loading",
+						"notSet",
+						"repositoryTitle",
+						"repositorySubtitle",
+						"environmentsTitle",
+						"environmentsSubtitle",
+						"environmentsEmpty",
+						"actions",
+						"fields",
+						"hints",
+						"placeholders",
+						"environmentTypes",
+						"repositoryTypes",
+						"environmentDialog",
+						"deleteEnvironment",
+						"validation",
+						"toast",
+						"overview",
+						"serverInfoTitle",
+						"serverInfoSubtitle",
+						"serverInfoSlots"
+					]
+				},
 				"projectIntegrations": {
 					"type": "object",
 					"additionalProperties": false,
@@ -4836,6 +5244,7 @@
 				"workspaceRoles",
 				"workspaceLabels",
 				"projectGeneral",
+				"projectInfo",
 				"projectIntegrations",
 				"projectVisibility",
 				"projectWorkflow",

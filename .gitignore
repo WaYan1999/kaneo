@@ -54,3 +54,8 @@ compose.override.yml
 
 # TanStack Router generated cache
 apps/web/.tanstack/
+
+# Local server credential notes (plaintext hosts/accounts/passwords)
+/server.md
+/server-test.md
+/server-production.md

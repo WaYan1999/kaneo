@@ -83,7 +83,7 @@ export function NavProjects() {
 
   const handleProjectClick = (project: ProjectWithTasks) => {
     navigate({
-      to: "/dashboard/workspace/$workspaceId/project/$projectId/board",
+      to: "/dashboard/workspace/$workspaceId/project/$projectId/overview",
       params: {
         workspaceId: workspace?.id || "",
         projectId: project.id,

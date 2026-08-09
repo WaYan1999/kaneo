@@ -789,6 +789,109 @@
 			"importExportTasks": "导入/导出",
 			"importExportTasksDescription": "导入和导出任务。"
 		},
+		"projectInfo": {
+			"pageTitle": "项目信息",
+			"title": "项目信息",
+			"subtitle": "记录项目的 Git 仓库，以及项目部署的各个环境信息。",
+			"loading": "加载中...",
+			"notSet": "未填写",
+			"repositoryTitle": "代码仓库",
+			"repositorySubtitle": "源码所在位置，以及团队使用的分支或路径。",
+			"environmentsTitle": "网站地址",
+			"environmentsSubtitle": "测试与正式系统的访问地址，以及登录所用的账号密码。",
+			"environmentsEmpty": "还没有录入任何环境。",
+			"actions": {
+				"addEnvironment": "新增环境",
+				"copy": "复制",
+				"save": "保存",
+				"edit": "编辑",
+				"preview": "预览",
+				"importMarkdown": "导入 .md",
+				"insertTemplate": "插入表格模板",
+				"copyMarkdown": "复制 Markdown",
+				"downloadMarkdown": "下载 .md"
+			},
+			"fields": {
+				"repositoryUrl": "仓库地址",
+				"repositorySshUrl": "SSH 地址",
+				"repositoryRemoteName": "远程名称",
+				"repositoryBranch": "默认分支",
+				"environmentName": "名称",
+				"environmentType": "类型",
+				"environmentUrl": "访问地址",
+				"environmentUsername": "账号",
+				"environmentPassword": "密码",
+				"environmentNote": "备注",
+				"repositoryType": "版本控制",
+				"repositoryTrunkPath": "主干路径"
+			},
+			"hints": {
+				"repositoryUrl": "用于浏览或克隆仓库的 HTTPS 地址。",
+				"repositoryUrlSvn": "检出地址，支持 svn://、svn+ssh:// 或 http(s) 地址。"
+			},
+			"placeholders": {
+				"environmentName": "正式环境",
+				"environmentUsername": "admin@example.com",
+				"environmentPassword": "登录密码",
+				"environmentNote": "需要连 VPN、测试数据每晚重置……",
+				"serverInfo": "| 名称 | 主机 | 端口 | 账号 | 密码 |\n| --- | --- | --- | --- | --- |\n| 正式 web | 10.0.0.5 | 22 | root | ... |"
+			},
+			"environmentTypes": {
+				"development": "开发环境",
+				"test": "测试环境",
+				"staging": "预发环境",
+				"production": "正式环境",
+				"other": "其他"
+			},
+			"repositoryTypes": {
+				"git": "Git",
+				"svn": "SVN（Subversion）"
+			},
+			"environmentDialog": {
+				"createTitle": "新增环境",
+				"editTitle": "编辑环境",
+				"description": "密码按原文保存，所有能查看该项目的成员都能看到。"
+			},
+			"deleteEnvironment": {
+				"title": "确认删除该环境？",
+				"description": "该环境及其保存的账号密码将被永久删除。"
+			},
+			"validation": {
+				"environmentNameRequired": "请填写环境名称",
+				"urlInvalid": "请输入以 http:// 或 https:// 开头的地址",
+				"repositoryUrlInvalid": "这不像是一个有效的仓库地址"
+			},
+			"toast": {
+				"repositorySaved": "仓库信息已保存",
+				"repositorySaveError": "保存仓库信息失败",
+				"environmentSaved": "环境已保存",
+				"environmentSaveError": "保存环境失败",
+				"environmentDeleted": "环境已删除",
+				"environmentDeleteError": "删除环境失败",
+				"serverInfoSaved": "服务器信息已保存",
+				"serverInfoSaveError": "保存服务器信息失败",
+				"serverInfoImported": "Markdown 文件已导入",
+				"serverInfoImportError": "读取 Markdown 文件失败",
+				"copyFailed": "复制失败",
+				"valueCopied": "已复制"
+			},
+			"overview": {
+				"pageTitle": "{{name}} 概览",
+				"descriptionTitle": "项目描述",
+				"descriptionEmpty": "暂无项目描述。",
+				"environmentsEmpty": "还没有录入任何环境。",
+				"serverInfoEmpty": "还没有录入服务器信息。",
+				"environmentsEmptyHint": "把测试和正式的地址录进来，省得每次都要问。",
+				"serverInfoEmptyHint": "去项目设置里写，或直接导入已有的 .md 文件。",
+				"serverInfoCopyHint": "点击任意值即可复制。"
+			},
+			"serverInfoTitle": "服务器远程信息",
+			"serverInfoSubtitle": "用 Markdown 记录项目部署的服务器信息，测试和正式分开编写。可以从 .md 文件导入，也可以导出回去。",
+			"serverInfoSlots": {
+				"test": "测试",
+				"production": "正式"
+			}
+		},
 		"projectIntegrations": {
 			"pageTitle": "项目集成",
 			"title": "项目集成",

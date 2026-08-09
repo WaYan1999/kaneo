@@ -19,6 +19,37 @@ export const projectSchema = v.object({
   createdAt: v.date(),
   isPublic: v.nullable(v.boolean()),
   archivedAt: v.nullable(v.date()),
+  repositoryType: v.string(),
+  repositoryUrl: v.nullable(v.string()),
+  repositorySshUrl: v.nullable(v.string()),
+  repositoryRemoteName: v.nullable(v.string()),
+  repositoryBranch: v.nullable(v.string()),
+  serverInfoTest: v.nullable(v.string()),
+  serverInfoProduction: v.nullable(v.string()),
+});
+
+export const projectRepositoryTypes = ["git", "svn"] as const;
+
+export const projectEnvironmentTypes = [
+  "development",
+  "test",
+  "staging",
+  "production",
+  "other",
+] as const;
+
+export const projectEnvironmentSchema = v.object({
+  id: v.string(),
+  projectId: v.string(),
+  name: v.string(),
+  type: v.string(),
+  url: v.nullable(v.string()),
+  username: v.nullable(v.string()),
+  password: v.nullable(v.string()),
+  note: v.nullable(v.string()),
+  position: v.number(),
+  createdAt: v.date(),
+  updatedAt: v.date(),
 });
 
 export const taskSchema = v.object({

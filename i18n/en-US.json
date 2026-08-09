@@ -789,6 +789,109 @@
 			"importExportTasks": "Import/Export",
 			"importExportTasksDescription": "Import and export tasks."
 		},
+		"projectInfo": {
+			"pageTitle": "Project Information",
+			"title": "Project Information",
+			"subtitle": "Record the Git repository and the environments where this project is deployed.",
+			"loading": "Loading...",
+			"notSet": "Not set",
+			"repositoryTitle": "Repository",
+			"repositorySubtitle": "Where the source code lives, and which branch or path the team works against.",
+			"environmentsTitle": "Websites",
+			"environmentsSubtitle": "Test and production URLs together with the credentials used to sign in.",
+			"environmentsEmpty": "No environment recorded yet.",
+			"actions": {
+				"addEnvironment": "Add environment",
+				"copy": "Copy",
+				"save": "Save",
+				"edit": "Edit",
+				"preview": "Preview",
+				"importMarkdown": "Import .md",
+				"insertTemplate": "Insert table template",
+				"copyMarkdown": "Copy Markdown",
+				"downloadMarkdown": "Download .md"
+			},
+			"fields": {
+				"repositoryUrl": "Repository URL",
+				"repositorySshUrl": "SSH URL",
+				"repositoryRemoteName": "Remote name",
+				"repositoryBranch": "Default branch",
+				"environmentName": "Name",
+				"environmentType": "Type",
+				"environmentUrl": "URL",
+				"environmentUsername": "Username",
+				"environmentPassword": "Password",
+				"environmentNote": "Notes",
+				"repositoryType": "Version control",
+				"repositoryTrunkPath": "Trunk path"
+			},
+			"hints": {
+				"repositoryUrl": "The HTTPS URL used to browse or clone the repository.",
+				"repositoryUrlSvn": "The checkout URL, e.g. svn://, svn+ssh:// or an http(s) URL."
+			},
+			"placeholders": {
+				"environmentName": "Production",
+				"environmentUsername": "admin@example.com",
+				"environmentPassword": "Sign-in password",
+				"environmentNote": "VPN required, test data resets nightly, ...",
+				"serverInfo": "| Name | Host | Port | Username | Password |\n| --- | --- | --- | --- | --- |\n| Prod web | 10.0.0.5 | 22 | root | ... |"
+			},
+			"environmentTypes": {
+				"development": "Development",
+				"test": "Test",
+				"staging": "Staging",
+				"production": "Production",
+				"other": "Other"
+			},
+			"repositoryTypes": {
+				"git": "Git",
+				"svn": "SVN (Subversion)"
+			},
+			"environmentDialog": {
+				"createTitle": "Add environment",
+				"editTitle": "Edit environment",
+				"description": "Credentials are stored as entered and are visible to everyone who can view this project."
+			},
+			"deleteEnvironment": {
+				"title": "Delete this environment?",
+				"description": "The environment and its stored credentials will be removed permanently."
+			},
+			"validation": {
+				"environmentNameRequired": "Environment name is required",
+				"urlInvalid": "Enter a URL starting with http:// or https://",
+				"repositoryUrlInvalid": "This does not look like a valid repository URL"
+			},
+			"toast": {
+				"repositorySaved": "Repository information saved",
+				"repositorySaveError": "Failed to save repository information",
+				"environmentSaved": "Environment saved",
+				"environmentSaveError": "Failed to save environment",
+				"environmentDeleted": "Environment deleted",
+				"environmentDeleteError": "Failed to delete environment",
+				"serverInfoSaved": "Server access saved",
+				"serverInfoSaveError": "Failed to save server access",
+				"serverInfoImported": "Markdown file imported",
+				"serverInfoImportError": "Failed to read the Markdown file",
+				"copyFailed": "Copy failed",
+				"valueCopied": "Copied"
+			},
+			"overview": {
+				"pageTitle": "{{name}} overview",
+				"descriptionTitle": "Description",
+				"descriptionEmpty": "No description yet.",
+				"environmentsEmpty": "No environment recorded yet.",
+				"serverInfoEmpty": "No server access recorded yet.",
+				"environmentsEmptyHint": "Add the test and production URLs so nobody has to ask for them.",
+				"serverInfoEmptyHint": "Write it in project settings, or import an existing .md file.",
+				"serverInfoCopyHint": "Click any value to copy it."
+			},
+			"serverInfoTitle": "Server access",
+			"serverInfoSubtitle": "Markdown documents describing the servers this project runs on, kept separately for test and production. Import from a .md file or export it back out.",
+			"serverInfoSlots": {
+				"test": "Test",
+				"production": "Production"
+			}
+		},
 		"projectIntegrations": {
 			"pageTitle": "Project Integrations",
 			"title": "Project Integrations",

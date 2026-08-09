@@ -290,10 +290,45 @@ export const projectTable = pgTable(
     isPublic: boolean("is_public").default(false),
     archivedAt: timestamp("archived_at", { mode: "date" }),
     lastTaskNumber: integer("last_task_number").notNull().default(0),
+    repositoryType: text("repository_type").notNull().default("git"),
+    repositoryUrl: text("repository_url"),
+    repositorySshUrl: text("repository_ssh_url"),
+    repositoryRemoteName: text("repository_remote_name"),
+    repositoryBranch: text("repository_branch"),
+    serverInfoTest: text("server_info_test"),
+    serverInfoProduction: text("server_info_production"),
   },
   (table) => [
     unique("project_workspace_id_id_unique").on(table.workspaceId, table.id),
   ],
+);
+
+export const projectEnvironmentTable = pgTable(
+  "project_environment",
+  {
+    id: text("id")
+      .$defaultFn(() => createId())
+      .primaryKey(),
+    projectId: text("project_id")
+      .notNull()
+      .references(() => projectTable.id, {
+        onDelete: "cascade",
+        onUpdate: "cascade",
+      }),
+    name: text("name").notNull(),
+    type: text("type").notNull().default("other"),
+    url: text("url"),
+    username: text("username"),
+    password: text("password"),
+    note: text("note"),
+    position: integer("position").notNull().default(0),
+    createdAt: timestamp("created_at", { mode: "date" }).defaultNow().notNull(),
+    updatedAt: timestamp("updated_at", { mode: "date" })
+      .defaultNow()
+      .$onUpdate(() => new Date())
+      .notNull(),
+  },
+  (table) => [index("project_environment_projectId_idx").on(table.projectId)],
 );
 
 export const columnTable = pgTable(

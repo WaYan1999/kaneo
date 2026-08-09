@@ -103,7 +103,7 @@ function SearchCommandMenu({ open, setOpen }: SearchCommandMenuProps) {
       case "project":
         if (item.id && workspace?.id) {
           navigate({
-            to: "/dashboard/workspace/$workspaceId/project/$projectId/board",
+            to: "/dashboard/workspace/$workspaceId/project/$projectId/overview",
             params: {
               workspaceId: workspace.id,
               projectId: item.id,

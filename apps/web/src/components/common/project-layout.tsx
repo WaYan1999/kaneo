@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "@tanstack/react-router";
-import { CalendarDays, SquareKanban, SquircleDashed } from "lucide-react";
+import { CalendarDays, Info, SquareKanban, SquircleDashed } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import MobileProjectNav from "@/components/common/header/mobile-project-nav";
 import ProjectCrumbSelect from "@/components/common/header/project-crumb-select";
@@ -26,7 +26,7 @@ type ProjectLayoutProps = {
   headerActions?: ReactNode;
   children: ReactNode;
   showViewSwitcher?: boolean;
-  activeView?: "backlog" | "board" | "gantt";
+  activeView?: "overview" | "backlog" | "board" | "gantt";
 };
 
 export default function ProjectLayout({
@@ -47,11 +47,20 @@ export default function ProjectLayout({
 
   const resolvedView =
     activeView ??
-    (location.pathname.includes("/backlog")
-      ? "backlog"
-      : location.pathname.includes("/gantt")
-        ? "gantt"
-        : "board");
+    (location.pathname.includes("/overview")
+      ? "overview"
+      : location.pathname.includes("/backlog")
+        ? "backlog"
+        : location.pathname.includes("/gantt")
+          ? "gantt"
+          : "board");
+
+  const handleNavigateToOverview = () => {
+    navigate({
+      to: "/dashboard/workspace/$workspaceId/project/$projectId/overview",
+      params: { workspaceId, projectId },
+    });
+  };
 
   const handleNavigateToBacklog = () => {
     navigate({
@@ -77,11 +86,13 @@ export default function ProjectLayout({
   const handleProjectSwitch = (nextProjectId: string) => {
     navigate({
       to:
-        resolvedView === "backlog"
-          ? "/dashboard/workspace/$workspaceId/project/$projectId/backlog"
-          : resolvedView === "gantt"
-            ? "/dashboard/workspace/$workspaceId/project/$projectId/gantt"
-            : "/dashboard/workspace/$workspaceId/project/$projectId/board",
+        resolvedView === "overview"
+          ? "/dashboard/workspace/$workspaceId/project/$projectId/overview"
+          : resolvedView === "backlog"
+            ? "/dashboard/workspace/$workspaceId/project/$projectId/backlog"
+            : resolvedView === "gantt"
+              ? "/dashboard/workspace/$workspaceId/project/$projectId/gantt"
+              : "/dashboard/workspace/$workspaceId/project/$projectId/board",
       params: {
         workspaceId,
         projectId: nextProjectId,
@@ -132,6 +143,7 @@ export default function ProjectLayout({
                 workspaceId={workspaceId}
                 projectId={projectId}
                 activeView={resolvedView}
+                onSelectOverview={handleNavigateToOverview}
                 onSelectBacklog={handleNavigateToBacklog}
                 onSelectBoard={handleNavigateToBoard}
                 onSelectGantt={handleNavigateToGantt}
@@ -142,6 +154,18 @@ export default function ProjectLayout({
 
             {showViewSwitcher && (
               <div className="hidden h-8 items-center gap-0.5 rounded-lg border border-border/80 bg-background p-0.5 sm:inline-flex">
+                <Button
+                  variant={resolvedView === "overview" ? "secondary" : "ghost"}
+                  size="xs"
+                  onClick={handleNavigateToOverview}
+                  className={cn(
+                    "h-6 gap-1.5 rounded-md px-2 text-xs",
+                    resolvedView !== "overview" && "text-muted-foreground",
+                  )}
+                >
+                  <Info className="size-3.5" />
+                  Overview
+                </Button>
                 <Button
                   variant={resolvedView === "backlog" ? "secondary" : "ghost"}
                   size="xs"

@@ -1,4 +1,11 @@
-import { CalendarDays, Check, Menu, Plus, SquareKanban } from "lucide-react";
+import {
+  CalendarDays,
+  Check,
+  Info,
+  Menu,
+  Plus,
+  SquareKanban,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -12,7 +19,8 @@ import { cn } from "@/lib/cn";
 type MobileProjectNavProps = {
   workspaceId: string;
   projectId: string;
-  activeView: "backlog" | "board" | "gantt";
+  activeView: "overview" | "backlog" | "board" | "gantt";
+  onSelectOverview: () => void;
   onSelectBoard: () => void;
   onSelectBacklog: () => void;
   onSelectGantt: () => void;
@@ -24,6 +32,7 @@ export default function MobileProjectNav({
   workspaceId,
   projectId,
   activeView,
+  onSelectOverview,
   onSelectBoard,
   onSelectBacklog,
   onSelectGantt,
@@ -51,7 +60,20 @@ export default function MobileProjectNav({
             <p className="px-1 text-[11px] font-medium tracking-wide text-muted-foreground uppercase">
               View
             </p>
-            <div className="grid grid-cols-3 gap-1">
+            <div className="grid grid-cols-2 gap-1">
+              <button
+                type="button"
+                onClick={onSelectOverview}
+                className={cn(
+                  "flex w-full items-center justify-center gap-1 whitespace-nowrap rounded-md border px-2 py-1.5 text-xs font-medium transition-colors",
+                  activeView === "overview"
+                    ? "border-border bg-secondary text-foreground"
+                    : "border-transparent text-muted-foreground hover:bg-accent",
+                )}
+              >
+                <Info className="size-3.5" />
+                Overview
+              </button>
               <button
                 type="button"
                 onClick={onSelectBacklog}

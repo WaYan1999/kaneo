@@ -12,6 +12,7 @@ import {
   invitationTable,
   labelTable,
   notificationTable,
+  projectEnvironmentTable,
   projectTable,
   sessionTable,
   taskRelationTable,
@@ -108,6 +109,17 @@ export const projectTableRelations = relations(
     githubIntegration: many(githubIntegrationTable),
     integrations: many(integrationTable),
     notificationWorkspaceProjects: many(userNotificationWorkspaceProjectTable),
+    environments: many(projectEnvironmentTable),
+  }),
+);
+
+export const projectEnvironmentTableRelations = relations(
+  projectEnvironmentTable,
+  ({ one }) => ({
+    project: one(projectTable, {
+      fields: [projectEnvironmentTable.projectId],
+      references: [projectTable.id],
+    }),
   }),
 );
 

@@ -2,16 +2,36 @@ import { Hono } from "hono";
 import { describeRoute, resolver, validator } from "hono-openapi";
 import * as v from "valibot";
 import { requireEntitlement } from "../billing/require-entitlement-middleware";
-import { projectSchema } from "../schemas";
+import {
+  projectEnvironmentSchema,
+  projectEnvironmentTypes,
+  projectRepositoryTypes,
+  projectSchema,
+} from "../schemas";
 import { requireWorkspacePermission } from "../utils/require-workspace-permission";
 import { workspaceAccess } from "../utils/workspace-access-middleware";
 import archiveProjectCtrl from "./controllers/archive-project";
 import createProjectCtrl from "./controllers/create-project";
+import createProjectEnvironmentCtrl from "./controllers/create-project-environment";
 import deleteProjectCtrl from "./controllers/delete-project";
+import deleteProjectEnvironmentCtrl from "./controllers/delete-project-environment";
 import getProjectCtrl from "./controllers/get-project";
+import getProjectEnvironmentsCtrl from "./controllers/get-project-environments";
 import getProjectsCtrl from "./controllers/get-projects";
 import unarchiveProjectCtrl from "./controllers/unarchive-project";
 import updateProjectCtrl from "./controllers/update-project";
+import updateProjectEnvironmentCtrl from "./controllers/update-project-environment";
+
+const optionalText = v.optional(v.nullable(v.string()));
+
+const environmentPayloadSchema = v.object({
+  name: v.pipe(v.string(), v.trim(), v.minLength(1)),
+  type: v.picklist(projectEnvironmentTypes),
+  url: optionalText,
+  username: optionalText,
+  password: optionalText,
+  note: optionalText,
+});
 
 const project = new Hono<{
   Variables: {
@@ -134,23 +154,26 @@ const project = new Hono<{
         slug: v.string(),
         description: v.string(),
         isPublic: v.boolean(),
+        repositoryType: v.optional(v.picklist(projectRepositoryTypes)),
+        repositoryUrl: optionalText,
+        repositorySshUrl: optionalText,
+        repositoryRemoteName: optionalText,
+        repositoryBranch: optionalText,
+        serverInfoTest: optionalText,
+        serverInfoProduction: optionalText,
       }),
     ),
     workspaceAccess.fromProject(),
     requireWorkspacePermission({ project: ["update"] }),
     async (c) => {
       const { id } = c.req.valid("param");
-      const { name, icon, slug, description, isPublic } = c.req.valid("json");
+      const payload = c.req.valid("json");
       const workspaceId = c.get("workspaceId");
-      const updatedProject = await updateProjectCtrl(
+      const updatedProject = await updateProjectCtrl({
+        ...payload,
         id,
-        name,
-        icon,
-        slug,
-        description,
-        isPublic,
         workspaceId,
-      );
+      });
       return c.json(updatedProject);
     },
   )
@@ -227,6 +250,130 @@ const project = new Hono<{
       const workspaceId = c.get("workspaceId");
       const unarchivedProject = await unarchiveProjectCtrl(id, workspaceId);
       return c.json(unarchivedProject);
+    },
+  )
+  .get(
+    "/:id/environments",
+    describeRoute({
+      operationId: "listProjectEnvironments",
+      tags: ["Projects"],
+      description: "List the environments configured for a project",
+      responses: {
+        200: {
+          description: "Project environments ordered by position",
+          content: {
+            "application/json": {
+              schema: resolver(v.array(projectEnvironmentSchema)),
+            },
+          },
+        },
+      },
+    }),
+    validator("param", v.object({ id: v.string() })),
+    workspaceAccess.fromProject(),
+    async (c) => {
+      const { id } = c.req.valid("param");
+      const workspaceId = c.get("workspaceId");
+      const environments = await getProjectEnvironmentsCtrl(id, workspaceId);
+      return c.json(environments);
+    },
+  )
+  .post(
+    "/:id/environments",
+    describeRoute({
+      operationId: "createProjectEnvironment",
+      tags: ["Projects"],
+      description: "Create an environment for a project",
+      responses: {
+        200: {
+          description: "Environment created successfully",
+          content: {
+            "application/json": { schema: resolver(projectEnvironmentSchema) },
+          },
+        },
+      },
+    }),
+    validator("param", v.object({ id: v.string() })),
+    validator("json", environmentPayloadSchema),
+    workspaceAccess.fromProject(),
+    requireWorkspacePermission({ project: ["update"] }),
+    async (c) => {
+      const { id } = c.req.valid("param");
+      const payload = c.req.valid("json");
+      const workspaceId = c.get("workspaceId");
+      const environment = await createProjectEnvironmentCtrl(
+        id,
+        workspaceId,
+        payload,
+      );
+      return c.json(environment);
+    },
+  )
+  .put(
+    "/:id/environments/:environmentId",
+    describeRoute({
+      operationId: "updateProjectEnvironment",
+      tags: ["Projects"],
+      description: "Update an environment of a project",
+      responses: {
+        200: {
+          description: "Environment updated successfully",
+          content: {
+            "application/json": { schema: resolver(projectEnvironmentSchema) },
+          },
+        },
+      },
+    }),
+    validator("param", v.object({ id: v.string(), environmentId: v.string() })),
+    validator(
+      "json",
+      v.object({
+        ...environmentPayloadSchema.entries,
+        position: v.optional(v.number()),
+      }),
+    ),
+    workspaceAccess.fromProject(),
+    requireWorkspacePermission({ project: ["update"] }),
+    async (c) => {
+      const { id, environmentId } = c.req.valid("param");
+      const payload = c.req.valid("json");
+      const workspaceId = c.get("workspaceId");
+      const environment = await updateProjectEnvironmentCtrl(
+        id,
+        workspaceId,
+        environmentId,
+        payload,
+      );
+      return c.json(environment);
+    },
+  )
+  .delete(
+    "/:id/environments/:environmentId",
+    describeRoute({
+      operationId: "deleteProjectEnvironment",
+      tags: ["Projects"],
+      description: "Delete an environment of a project",
+      responses: {
+        200: {
+          description: "Environment deleted successfully",
+          content: {
+            "application/json": { schema: resolver(projectEnvironmentSchema) },
+          },
+        },
+      },
+    }),
+    validator("param", v.object({ id: v.string(), environmentId: v.string() })),
+    workspaceAccess.fromProject(),
+    requireWorkspacePermission({ project: ["update"] }),
+    async (c) => {
+      const { id, environmentId } = c.req.valid("param");
+      const workspaceId = c.get("workspaceId");
+      const environment = await deleteProjectEnvironmentCtrl(
+        id,
+        workspaceId,
+        environmentId,
+      );
+      return c.json(environment);
     },
   );
 

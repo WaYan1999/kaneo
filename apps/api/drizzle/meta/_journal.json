@@ -260,6 +260,41 @@
 			"when": 1785921085773,
 			"tag": "0036_strong_pandemic",
 			"breakpoints": true
+		},
+		{
+			"idx": 37,
+			"version": "7",
+			"when": 1786268695446,
+			"tag": "0037_careless_thunderball",
+			"breakpoints": true
+		},
+		{
+			"idx": 38,
+			"version": "7",
+			"when": 1786271575603,
+			"tag": "0038_hot_glorian",
+			"breakpoints": true
+		},
+		{
+			"idx": 39,
+			"version": "7",
+			"when": 1786274046989,
+			"tag": "0039_demonic_wilson_fisk",
+			"breakpoints": true
+		},
+		{
+			"idx": 40,
+			"version": "7",
+			"when": 1786276786861,
+			"tag": "0040_nasty_firebird",
+			"breakpoints": true
+		},
+		{
+			"idx": 41,
+			"version": "7",
+			"when": 1786276802049,
+			"tag": "0041_bitter_paper_doll",
+			"breakpoints": true
 		}
 	]
 }

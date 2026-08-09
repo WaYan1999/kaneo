@@ -6,17 +6,10 @@ export type UpdateProjectRequest = InferRequestType<
 >["json"] &
   InferRequestType<(typeof client)["project"][":id"]["$put"]>["param"];
 
-async function updateProject({
-  id,
-  name,
-  icon,
-  slug,
-  description,
-  isPublic,
-}: UpdateProjectRequest) {
+async function updateProject({ id, ...payload }: UpdateProjectRequest) {
   const response = await client.project[":id"].$put({
     param: { id },
-    json: { name, icon, slug, description, isPublic },
+    json: payload,
   });
 
   if (!response.ok) {
